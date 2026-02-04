@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
+    "dev": "node scripts/mock-gateway.js & node --watch src/index.js",
     "setup": "node scripts/setup.js",
     "tunnel": "npx localtunnel --port 3000"
   },

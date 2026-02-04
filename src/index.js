@@ -48,7 +48,9 @@ app.get('/health', async (req, res) => {
 });
 
 // LINE webhook endpoint
-app.post('/webhook', lineMiddleware, async (req, res) => {
+// 開発モードでは署名検証をスキップし express.json() のみで body をパース
+const webhookMiddleware = config.nodeEnv === 'development' ? express.json() : lineMiddleware;
+app.post('/webhook', webhookMiddleware, async (req, res) => {
   try {
     const events = req.body.events;
 
